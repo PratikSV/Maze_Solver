@@ -33,57 +33,58 @@ export const StepTracker = ({ steps, currentIndex }: Props) => {
   return (
     <div className="p-4 bg-panel h-full flex flex-col gap-3 overflow-hidden">
       <h2 className="font-serif text-xl text-ink">Step Tracker</h2>
+      <div className="flex-1 overflow-y-auto min-h-0">
+        {/* Status */}
+        <div>{statusBadge()}</div>
 
-      {/* Status */}
-      <div>{statusBadge()}</div>
+        {/* Counters */}
+        <div className="text-ink">
+          <div>Steps taken: {currentIndex + 1}</div>
+          <div>Stack size: {currentStep?.stack.length ?? 0}</div>
+        </div>
 
-      {/* Counters */}
-      <div className="text-ink">
-        <div>Steps taken: {currentIndex + 1}</div>
-        <div>Stack size: {currentStep?.stack.length ?? 0}</div>
-      </div>
-
-      {/* Toggle button */}
-      {!showDetails && (
-        <button
-          className="mt-2 w-full bg-start text-white py-1 rounded hover:bg-brave-dark"
-          onClick={() => setShowDetails(true)}
-        >
-          Show Details
-        </button>
-      )}
-
-      {/* Details (stack + log) */}
-      {showDetails && (
-        <>
+        {/* Toggle button */}
+        {!showDetails && (
           <button
-            className="self-end text-sm text-ink underline mb-1"
-            onClick={() => setShowDetails(false)}
+            className="mt-2 w-full bg-start text-white py-1 rounded hover:bg-brave-dark"
+            onClick={() => setShowDetails(true)}
           >
-            Close
+            Show Details
           </button>
-          {/* Live Stack */}
-          <div className="flex-1 overflow-y-auto border border-ink p-2 rounded text-sm font-mono text-ink">
-            <div className="font-serif mb-1">Current Stack (top ↓)</div>
-            {currentStep?.stack
-              .slice()
-              .reverse()
-              .map((p: Position, i) => (
-                <div key={i}>[{p.row}, {p.col}]</div>
-              ))}
-          </div>
+        )}
 
-          {/* Event Log */}
-          <div className="flex-1 overflow-y-auto border border-ink p-2 rounded text-sm font-mono text-ink">
-            <div className="font-serif mb-1">Event Log</div>
-            {logLines.map((s, i) => (
-              <div key={i} className={s.type === "PUSH" ? "text-push" : "text-pop"}>
-                {`${s.type} [${s.row}, ${s.col}]`}
-              </div>
-            ))}
-          </div>
-        </>
-      )}
+        {/* Details (stack + log) */}
+        {showDetails && (
+          <>
+            <button
+              className="self-end text-sm text-ink underline mb-1"
+              onClick={() => setShowDetails(false)}
+            >
+              Close
+            </button>
+            {/* Live Stack */}
+            <div className="flex-1 overflow-y-auto border border-ink p-2 rounded text-sm font-mono text-ink">
+              <div className="font-serif mb-1">Current Stack (top ↓)</div>
+              {currentStep?.stack
+                .slice()
+                .reverse()
+                .map((p: Position, i) => (
+                  <div key={i}>[{p.row}, {p.col}]</div>
+                ))}
+            </div>
+
+            {/* Event Log */}
+            <div className="flex-1 overflow-y-auto border border-ink p-2 rounded text-sm font-mono text-ink">
+              <div className="font-serif mb-1">Event Log</div>
+              {logLines.map((s, i) => (
+                <div key={i} className={s.type === "PUSH" ? "text-push" : "text-pop"}>
+                  {`${s.type} [${s.row}, ${s.col}]`}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 };
